@@ -12,17 +12,6 @@ flag {
   bug: "433774385"
 }
 
-# OWNER=gargakash TARGET=26Q2
-flag {
-  name: "phone_account_changed"
-  namespace: "telecom"
-  is_exported: true
-  description: "Enables the EVENT_PHONE_ACCOUNT_CHANGED connection event"
-  bug: "184714787"
-  metadata {
-      purpose: PURPOSE_BUGFIX
-    }
-}
 
 # OWNER=arunrajms TARGET=26Q2
 flag {
@@ -72,17 +61,6 @@ flag {
   }
 }
 
-# OWNER=stevestatia TARGET=26Q2
-flag {
-  name: "release_icon_as_api"
-  is_exported: true
-  namespace: "telecom"
-  description: "Flag used for unhiding the StatusBarManager's icon APIs."
-  bug: "450092456"
-  metadata {
-      purpose: PURPOSE_FEATURE
-  }
-}
 
 # OWNER=breadley TARGET=26Q2
 flag {
@@ -120,3 +98,98 @@ flag {
   }
 }
 
+# OWNER=breadley TARGET=26Q4
+flag {
+  name: "unhide_capability_transfer"
+  is_exported: true
+  namespace: "telecom"
+  description: "Unhide CAPABILITY_TRANSFER and CAPABILITY_TRANSFER_CONSULTATIVE"
+  bug: "445997472"
+  metadata {
+      purpose: PURPOSE_FEATURE
+  }
+}
+
+# OWNER=grantmenke TARGET=26Q4
+flag {
+  name: "reject_as_missed_api"
+  is_exported: true
+  namespace: "telecom"
+  description: "Feature flag guarding the new CallScreeningService.CallResponse API to reject a call as missed."
+  bug: "490417593"
+  metadata {
+      purpose: PURPOSE_FEATURE
+  }
+}
+
+# OWNER=grantmenke TARGET=26Q2
+flag {
+  name: "unwanted_call_indication"
+  is_exported: true
+  namespace: "telecom"
+  description: "Support for network-initiated SIP cause 607 (Unwanted) call indication."
+  bug: "419525926"
+  metadata {
+      purpose: PURPOSE_FEATURE
+  }
+}
+
+# OWNER=breadley TARGET=26Q4
+flag {
+  name: "call_metrics_api"
+  is_exported: true
+  namespace: "telecom"
+  description: "Add a new API to match call metrics across dialer/telecom/telephony"
+  bug: "508044607"
+  metadata {
+      purpose: PURPOSE_FEATURE
+  }
+}
+
+# OWNER=gargakash TARGET=26Q4
+flag {
+  name: "phone_account_changed_broadcast"
+  is_exported: true
+  namespace: "telecom"
+  description: "Gates the new ACTION_PHONE_ACCOUNT_CHANGED broadcast API."
+  bug: "506925289"
+  metadata {
+      purpose: PURPOSE_FEATURE
+  }
+}
+
+# OWNER=abiak TARGET=26Q4
+flag {
+  name: "support_tethered_call_property"
+  is_exported: true
+  namespace: "telecom"
+  description: "When set, Telecom supports the Connection.PROPERTY_IS_TETHERED_CALL configuration."
+  bug: "513318023"
+  metadata {
+      purpose: PURPOSE_FEATURE
+  }
+}
+
+# OWNER=huiwang TARGET=26Q4
+flag {
+  name: "reset_call_endpoint"
+  is_exported: true
+  namespace: "telecom"
+  description: "All the app to reset the call endpoint request"
+  bug: "395027567"
+  metadata {
+      purpose: PURPOSE_FEATURE
+  }
+}
+
+# OWNER=grantmenke TARGET=27Q2
+flag {
+  name: "oem_call_screening_hook"
+  is_exported: true
+  namespace: "telecom"
+  description: "OEM call screening hook and user enablement setting."
+  bug: "490417593"
+  metadata {
+      purpose: PURPOSE_FEATURE
+  }
+}

@@ -118,6 +118,5 @@ java_sdk_library {
         "android.telecom",
         "com.android.server.telecom",
         "com.android.internal.telecom",
-        "com.android.telecom.vendor.ext",
     ],
 }

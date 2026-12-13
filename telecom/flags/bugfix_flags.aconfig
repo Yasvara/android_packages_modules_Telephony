@@ -1,72 +1,6 @@
 package: "com.android.internal.telecom.flags"
 container: "com.android.telephonycore"
 
-# OWNER=grantmenke TARGET=26Q2
- flag {
-   name: "get_main_user_for_block_checker"
-   namespace: "telecom"
-   description: "When enabled, the block checker will use the main user's context instead of the call's associated user."
-   bug: "445311509"
-   metadata {
-       purpose: PURPOSE_BUGFIX
-   }
- }
-
-# OWNER=tjstuart TARGET=26Q1
-flag {
-  name: "disconnect_on_timeout_while_disconnecting"
-  namespace: "telecom"
-  description: "When a call is disconnecting, if the disconnect transaction times out, force disconnect the call."
-  bug: "437864306"
-  metadata {
-      purpose: PURPOSE_BUGFIX
-  }
-}
-
-# OWNER=pmadapurmath TARGET=26Q2
-flag {
-  name: "skip_audio_update_to_ics"
-  namespace: "telecom"
-  description: "If we're in unfocused state with no calls (or all disconnected) we should skip sending an audio state update to the ICS."
-  bug: "459266282"
-  metadata {
-      purpose: PURPOSE_BUGFIX
-  }
-}
-
-# OWNER=tjstuart TARGET=26Q2
-flag {
-  name: "voip_background_activity_launch_fix"
-  namespace: "telecom"
-  description: "Fixes a bug where voip apps could not launch InCall UI when calls were answered from a bluetooth surface"
-  bug: "375692816"
-  metadata {
-       purpose: PURPOSE_BUGFIX
-  }
-}
-
-# OWNER=pmadapurmath TARGET=26Q2
-flag {
-  name: "quick_responses_backup"
-  namespace: "telecom"
-  description: "Support backup/restore for quick responses"
-  bug: "458170745"
-  metadata {
-      purpose: PURPOSE_BUGFIX
-  }
-}
-
-# OWNER=gargakash TARGET=26Q2
-flag {
-  name: "use_are_same_phone_number"
-  namespace: "telecom"
-  description: "Use PhoneNumberUtils.areSamePhoneNumber instead of compare"
-  bug: "451863406"
-  metadata {
-    purpose: PURPOSE_BUGFIX
-  }
-}
-
 # OWNER=tgunn TARGET=26Q2
 flag {
   name: "voip_dnd_focus"
@@ -78,49 +12,6 @@ flag {
     }
 }
 
-# OWNER=pmadapurmath TARGET=26Q2
-flag {
-  name: "delay_requested_handle_selection"
-  namespace: "telecom"
-  description: "Wait to set the requested handle until after the suggestion future to see if there are any accounts that should be prioritized."
-  bug: "436290270"
-  metadata {
-    purpose: PURPOSE_BUGFIX
-  }
-}
-
-# OWNER=tgunn TARGET=26Q2
-flag {
-  name: "vibration_accounts_for_main_setting"
-  namespace: "telecom"
-  description: "Ensures that we account for the main haptic on/off setting in addition to haptic intensity."
-  bug: "408238011"
-  metadata {
-      purpose: PURPOSE_BUGFIX
-    }
-}
-
-# OWNER=tgunn TARGET=26Q2
-flag {
-  name: "connection_service_bal"
-  namespace: "telecom"
-  description: "Limits background activity launch for a ConnectionService."
-  bug: "168211626"
-  metadata {
-      purpose: PURPOSE_BUGFIX
-    }
-}
-
-# OWNER=tjstuart TARGET=26Q2
-flag {
-  name: "register_bluetooth_receiver_for_all_users"
-  namespace: "telecom"
-  description: "Register BluetoothStateReceiver for all users to ensure Bluetooth state is tracked correctly for secondary users."
-  bug: "480821340"
-  metadata {
-      purpose: PURPOSE_BUGFIX
-  }
-}
 
 # OWNER=arunrajms TARGET=26Q3
 flag {
@@ -199,6 +90,38 @@ flag {
   }
 }
 
+# OWNER=grantmenke TARGET=26Q3
+flag {
+    name: "obtain_default_acct_handle_pin_mmi"
+    namespace: "telecom"
+    description: "First obtain default call account from TELECOM when handing PinMmi."
+    bug: "495597268"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+# OWNER=grantmenke TARGET=26Q3
+flag {
+    name: "telecom_app_label_proxy_hsum_aware_module"
+    namespace: "telecom"
+    description: "Support HSUM mode by ensuring AppLableProxy is multiuser aware."
+    bug: "321817633"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+flag {
+  name: "check_for_conferenceable_call_delta"
+  namespace: "telecom"
+  description: "When enabled, Telecom will check for a delta in the conferenceable calls list before notifying listeners."
+  bug: "432722957"
+  metadata {
+      purpose: PURPOSE_BUGFIX
+  }
+}
+
 # OWNER=pmadapurmath TARGET=26Q3
 flag {
   name: "vt_active_focus_audio_route"
@@ -209,3 +132,244 @@ flag {
       purpose: PURPOSE_BUGFIX
   }
 }
+
+# OWNER=huiwang TARGET=26Q3
+flag {
+  name: "call_audio_actual_route"
+  namespace: "telecom"
+  description: "Keep the UI and actual communication device stay in sync."
+  bug: "500842858"
+  metadata {
+      purpose: PURPOSE_BUGFIX
+  }
+}
+
+# OWNER=grantmenke TARGET=26Q3
+flag {
+    name: "cancel_call_on_stop_confirm_call_dialog"
+    namespace: "telecom"
+    description: "Ensure the outgoing call is cancelled when the ConfirmCallDialogActivity is stopped."
+    bug: "499319596"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+# OWNER=breadley TARGET=26Q3
+flag {
+    name: "transition_focus_on_death"
+    namespace: "telecom"
+    description: "Consolidate target focus transition handling on sudden ConnectionService binder death"
+    bug: "515871247"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+# OWNER=tgunn TARGET=26Q3
+flag {
+    name: "check_hfp_for_bt_available"
+    namespace: "telecom"
+    description: "Check CallAudioRouteAdapter.isHfpDeviceAvailable for Bluetooth availability."
+    bug: "491063286"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+# OWNER=pmadapurmath TARGET=26Q3
+flag {
+  name: "disconnected_during_hold"
+  namespace: "telecom"
+  description: "Ensures that hold failure is ignored if the active call is disconnecting or disconnected, with a 1-second grace period."
+  bug: "503935463"
+  metadata {
+      purpose: PURPOSE_BUGFIX
+  }
+}
+
+# OWNER=pmadapurmath TARGET=26Q3
+flag {
+  name: "multi_asha_routing_fix"
+  namespace: "telecom"
+  description: "Support routing to multiple ASHA hearing aid devices by tracking their unique hiSyncIds."
+  bug: "491355480"
+  metadata {
+      purpose: PURPOSE_BUGFIX
+  }
+}
+
+# OWNER=oscarazu TARGET=26Q3
+flag {
+  name: "asha_ringer_vibrate_fix"
+  namespace: "telecom"
+  description: "Enable active routing to ASHA Hearing Aids during incoming call ringing in Vibrate Mode."
+  bug: "485085057"
+  metadata {
+      purpose: PURPOSE_BUGFIX
+  }
+}
+
+# OWNER=pmadapurmath TARGET=26Q4
+flag {
+    name: "exit_pending_route_race"
+    namespace: "telecom"
+    description: "Ensure we re-check if there are pending messages before exiting the pending route"
+    bug: "522671483"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+# OWNER=pmadapurmath TARGET=26Q4
+flag {
+    name: "dialing_call_error_dialog"
+    namespace: "telecom"
+    description: "Shows an error dialog when attempting to hold a dialing call in order to process a new call"
+    bug: "512225494"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+# OWNER=pmadapurmath TARGET=26Q4
+flag {
+    name: "bt_active_device_cache_fix"
+    namespace: "telecom"
+    description: "Fixes a race that's caused by incorrect overwriting of the active device cache"
+    bug: "525474929"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+# OWNER=tgunn TARGET=26Q4
+flag {
+  name: "customizable_ramping_ringer"
+  namespace: "telecom"
+  description: "Allow customization of ramping ringer configurations."
+  bug: "493570585"
+  metadata {
+      purpose: PURPOSE_BUGFIX
+  }
+}
+
+# OWNER=wyte TARGET=26Q4
+flag {
+    name: "call_forwarding_confirmation_dialog_enabled"
+    namespace: "telecom"
+    description: "Show a warning dialog when a user tries to dial a call forwarding USSD code"
+    bug: "510619128"
+    metadata {
+        purpose: PURPOSE_FEATURE
+    }
+}
+
+# OWNER=pmadapurmath TARGET=26Q4
+flag {
+    name: "prevent_multi_hfp_disconnect"
+    namespace: "telecom"
+    description: "Prevents the legacy SCO disconnect call when there are multiple HFP headsets and one is disconnected"
+    bug: "530216361"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+flag {
+    name: "honor_auto_select_multi_sim_suggestions"
+    namespace: "telecom"
+    description: "Honor shouldAutoSelect suggestions in CallsManager even when default suggestions inflate map size greater than 1."
+    bug: "527360790"
+    is_exported: false
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+flag {
+  name: "drop_audio_focus_when_ringer_silenced"
+  namespace: "telecom"
+  description: "Ensures Telecom drops audio focus when a call is silenced so media can resume playing."
+  bug: "493566494"
+  metadata {
+    purpose: PURPOSE_BUGFIX
+  }
+}
+
+# OWNER=tjstuart TARGET=26Q4
+flag {
+    name: "migrate_quick_responses_to_telecom_ui"
+    namespace: "telecom"
+    description: "Migrate legacy quick responses from Telecom to TelecomUi on upgrade to prevent data loss."
+    bug: "524080046"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+# OWNER=grantmenke TARGET=26Q4
+flag {
+  name: "skip_self_managed_in_get_first_call_with_state"
+  namespace: "telecom"
+  description: "Skip self-managed calls when getFirstCallWithState is called with skipSelfManaged=true, even if it is the foreground call."
+  bug: "475457567"
+  metadata {
+    purpose: PURPOSE_BUGFIX
+  }
+}
+
+flag {
+  name: "use_remote_connection_service_for_filtering_results"
+  namespace: "telecom"
+  description: "Use remote connection service for call filtering completion if available."
+  bug: "488345875"
+  metadata {
+      purpose: PURPOSE_BUGFIX
+  }
+}
+
+# OWNER=grantmenke TARGET=26Q4
+flag {
+    name: "lazy_initialize_call_endpoint_controller"
+    namespace: "telecom"
+    description: "Lazily initialize CallEndpointController to prevent null endpoints during boot or silenced calls."
+    bug: "452398938"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+# OWNER=grantmenke TARGET=26Q4
+flag {
+  name: "allow_voip_disconnect_cause_error"
+  namespace: "telecom"
+  description: "Allow VoIP apps using CallControl to disconnect with DisconnectCause.ERROR and log to metrics."
+  bug: "539920213"
+  metadata {
+    purpose: PURPOSE_BUGFIX
+  }
+}
+
+# OWNER=breadley TARGET=26Q4
+flag {
+  name: "async_telecom_ui_enablement"
+  namespace: "telecom"
+  description: "Offload TelecomUi package enablement to background thread to prevent watchdog timeout during startup"
+  bug: "524316642"
+  metadata {
+    purpose: PURPOSE_BUGFIX
+  }
+}
+
+# OWNER=huiwang TARGET=27Q1
+flag {
+  name: "query_bt_adapter_for_active_device"
+  namespace: "telecom"
+  description: "Query BluetoothAdapter for active devices in getArbitraryBluetoothDevice to prevent fallback preemption during active device switches."
+  bug: "550131778"
+  metadata {
+    purpose: PURPOSE_BUGFIX
+  }
+}
+
